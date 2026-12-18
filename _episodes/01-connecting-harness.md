@@ -1,0 +1,84 @@
+---
+title: "Connecting a harness with toolbase"
+teaching: 10
+exercises: 0
+objectives:
+- "Learn how to connect a local MCP server through toolbase"
+---
+
+This assumes you have followed the instructions in [setup.md](../setup.md).
+
+If you are not already in `~/nobackup/cmsdas/combine_agentic/combine_agentic_DAS`, get there.
+
+```bash
+cd ~/nobackup/cmsdas/combine_agentic/combine_agentic_DAS
+```
+
+## Configure `toolbase`
+
+`toolbase` allows us to configure some things that are hard-coded in the tools. In other words, these are things that the agent does not get to choose itself.
+
+```bash
+tb config set hetpapod base_directory $(pwd)
+
+tb config set heptapod combine_container /uscms/home/<username>/nobackup/cmsdas/combine_agentic/combine_standalone_latest.sif #replace <username> with your username
+
+tb config set heptapod combine_directory /code/HiggsAnalysis/CombinedLimit # the path to the combine code inside the container.
+```
+
+If any of these things change, e.g. you move to work in a new directory, you can run `tb config set` again to change them.
+
+Check what you have set by running 
+
+```bash
+tb config show heptapod
+```
+
+## Connect to opencode
+
+Tell `toolbase` which tools we want to make available to the agent:
+
+```
+tb activate heptapod/combine
+```
+
+Connect our harness
+
+```bash
+tb connect opencode 
+```
+
+This will make a new `opencode.json` file in the current working directory. We're going to open it and make some edits. One of them (`protocol`) is to fix a technical bug, the other one (`--call-timeout`) allows our tool calls to run for up to half an hour before timing out. Note that this is a different file than `~/.config/opencode/opencode.json` which we worked with in the setup instructions. If opencode finds another `opencode.json` file in the project directory, it will override the settings of the one in `~/.config` if they are different. Open `opencode.json` in your preferred text editor and edit to make it look like the following, where `<username>` should be your username.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "toolbase": {
+      "type": "local",
+      "command": [
+        "/uscms/home/<username>/nobackup/venvs/heptapod_combine/bin/toolbase",
+        "serve",
+        "--call-timeout",
+        "1800"
+      ],
+      "protocol": "2026-07-28",
+      "enabled": true
+    }
+  }
+}
+```
+
+## Check that it works
+
+Open the opencode CLI
+
+```bash
+opencode
+```
+
+Run `/mcps` to see a list of MCP servers. You should see one, called `toolbase`, and it should say "connected" next to it. Close the MCP window and ask the agent:
+
+`load the heptapod__combine skill and tell me which tools are available to use for CMS Combine calculations`
+
+The agent should respond with some basic information about Combine and a list of available tools.

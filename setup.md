@@ -135,7 +135,6 @@ nobackup/cmsdas/
 │   ├── combine_agentic_das/
 │   │   ├── datacards/
 │   │   ├── opencode_config.json
-│   │   ├── opencode.json
 │   │   ├── initial_inputs.yaml
 │   │   ├── general_instructions.md
 │   │   └── README.md
