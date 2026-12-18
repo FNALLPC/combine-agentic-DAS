@@ -42,7 +42,7 @@ Open up `info.json` and take a look. In addition to the information from `initia
 
 This is the main purpose of the `info.json` file. All of the tools read from and/or write to this file, so it is a log of exactly what was done.
 
-Note: The signal scale factor is a technical trick. Combine is most stable running calculations near `r=1`, so we can scale our signal yield such that we set limits in this region. This is fine, as long as we account for the scale factor when converting from limits on `r` to limits on physical quantities such as cross section.
+Note: The signal scale factor is a technical trick. Combine is most stable running calculations near `r=1`, so we can scale our signal yield such that we set limits in this region. This is fine, as long as we account for the scale factor when converting from limits on `r` to limits on physical quantities such as cross section. See "Bonus Exercise 2" in [Bonus Exercises](./06-bonus-exercises.md)
 
 ## Example prompt - limits with toys
 
@@ -62,7 +62,7 @@ There are no tools for this one, we're just asking the agent to organize what it
 
 **Very important comment about this example:** 
 
-- You should *always* double check any claims made by an LLM. Many of them do have some basic math/statistics/physics information in their training data, but it may be incomplete. This means that LLM generated text may not cover all of the subtleties of real world results. My advice is to use the LLM's answer as a starting point, but make sure you fully validate everything before you share it with other people.
+- You should *always* double check any claims made by an LLM. Many of them do have some basic math/statistics/physics information in their training data, but it may be incomplete. This means that LLM generated text may not cover all of the subtleties of real world results. My advice is to use the LLM's answer as a starting point, but make sure you fully validate everything before you share it with other people. For an example of an agent giving incorrect output, see "Bonus exercise 3" in [Bonus Exercises](./06-bonus-exercises.md)
 
 With that in mind, think about the answers to the following questions:
 

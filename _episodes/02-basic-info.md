@@ -74,7 +74,7 @@ Signal cross section (blue, red, purple) vs mass of three different theory model
 2. Determine the distribution of the test statistic in two different cases: The background-only hypothesis (signal does not exist) and the signal+background hypothesis (signal does exist). We'll talk more in a minute about how you actually get the test statistic distribution.
 3. Extract the limit by comparing the test statistic calculated from data with the b-only and s+b distributions. I'm not going to go through this in detail here, but for more information you can see the sources listed below.
 
-Note: In Combine, limits are set on a dimensionless quantity called signal strength. In most of the literature this is given the symbol $\mu$, but inside Combine it's the symbol `r`. Once we have set limits on `r`, then we can convert those into limits on whatever physical quantity we are interested in, such as cross section. See "Bonus Exercise 1".
+Note: In Combine, limits are set on a dimensionless quantity called signal strength. In most of the literature this is given the symbol $\mu$, but inside Combine it's the symbol `r`. Once we have set limits on `r`, then we can convert those into limits on whatever physical quantity we are interested in, such as cross section. See "Bonus Exercise 1" in [Bonus Exercises](./06-bonus-exercises.md).
 
 Refs:
 
