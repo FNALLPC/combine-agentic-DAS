@@ -48,7 +48,7 @@ Connect our harness
 tb connect opencode 
 ```
 
-This will make a new `opencode.json` file in the current working directory. We're going to open it and make some edits. One of them (`protocol`) is to fix a technical bug, the other one (`--call-timeout`) allows our tool calls to run for up to half an hour before timing out. Note that this is a different file than `~/.config/opencode/opencode.json` which we worked with in the setup instructions. If opencode finds another `opencode.json` file in the project directory, it will override the settings of the one in `~/.config` if they are different. Open `opencode.json` in your preferred text editor and edit to make it look like the following, where `<username>` should be your username.
+This will make a new `opencode.json` file (note that this is a different file than `~/.config/opencode/opencode.json` which we worked with in the setup instructions). The output of the above command will tell you where `toolbase` chose to put the new file. We're going to open it and make some edits. One of them (`protocol`) is to fix a technical bug, the other one (`--call-timeout`) allows our tool calls to run for up to half an hour before timing out. Open `opencode.json` in your preferred text editor and edit to make it look like the following, where `<username>` should be your username.
 
 ```json
 {
