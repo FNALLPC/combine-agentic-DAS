@@ -31,7 +31,9 @@ This work is part of the University of Alabama CMS Group's Genesis Phase 1 grant
 
 The framework assumes you have already created your datacards. These are just text files containing your analysis results. You can read about datacard preparation here [https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/part2/settinguptheanalysis/](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/part2/settinguptheanalysis/), but you won't have to do it now. The datacards you need for this exercise are provided in the `combine-agentic-DAS` repo.
 
-The user provides a file `initial_inputs.yaml`  with some basic information: A label for each datacard (e.g. `M_300`), the signal mass hypothesis for this datacard, and the path to the datacard. It can contain any additional information you want to make known to the agent. This is provided for you in the `combine-agentic-DAS` github repo, along with the datacards we will use in this exercise.
+The user provides a file `initial_inputs.yaml`  with some basic information: A label for each datacard (e.g. `M_300`), the signal mass hypothesis for this datacard, and the path to the datacard. It can contain any additional information you want to make known to the agent. This is provided for you in the `combine-agentic-DAS` github repo, but you will need to edit it to have the correct filepaths for the datacards. 
+
+Open `initial_inputs.yaml` and replace <username> with your username everywhere that it appears. Note that you could do this by hand, or you could ask the agent.
 
 The agent converts `initial_inputs.yaml` to a file `info.json` . This file serves as your log for what has been done and where the outputs are stored. Every tool in the bundle reads from and/or writes to `info.json` , and it is the tools which edit the file, not the LLM, so it is safe from hallucinations. 
 
