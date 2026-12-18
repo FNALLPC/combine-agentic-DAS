@@ -8,10 +8,10 @@ objectives:
 
 This assumes you have followed the instructions in [setup.md](../setup.md).
 
-If you are not already in `~/nobackup/cmsdas/combine_agentic/combine_agentic_DAS`, get there.
+If you are not already in `~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS`, get there.
 
 ```bash
-cd ~/nobackup/cmsdas/combine_agentic/combine_agentic_DAS
+cd ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS
 ```
 
 ## Configure `toolbase`

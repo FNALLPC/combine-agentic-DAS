@@ -110,7 +110,7 @@ Fermilab provides access to a selection of open weight models. You can read the 
 For this exercise, I have provided an `opencode.json` file which is configured to make the open weight `qwen4-35b` model available. You need to copy it to `~/.config/opencode/opencode.json` and add your API key. (Note: you have to go get the API key yourself from the above link. I can't just put one in the github repo because the repo is public and API keys are not.)
 
 ```bash
-cp ~/nobackup/cmsdas/combine-agentic/combine-agentic-DAS/opencode_config.json ~/.config/opencode/opencode.json
+cp ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/opencode_config.json ~/.config/opencode/opencode.json
 ```
 
 Open `~/.config/opencode/opencode.json` and replace `<API_KEY>` with your API key.
@@ -132,7 +132,7 @@ After all of that, you should have:
 ```
 nobackup/cmsdas/
 ├── combine_agentic/
-│   ├── combine_agentic_das/
+│   ├── combine-agentic-DAS/
 │   │   ├── datacards/
 │   │   ├── opencode_config.json
 │   │   ├── initial_inputs.yaml
@@ -143,7 +143,7 @@ nobackup/cmsdas/
 │
 └── ...
 ```
-Where `heptapod` and `combine_agentic_DAS` are github repos.
+Where `heptapod` and `combine-agentic-DAS` are github repos.
 
 ## Setup on subsequent logins
 

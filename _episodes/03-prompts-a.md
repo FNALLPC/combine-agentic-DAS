@@ -10,16 +10,16 @@ objectives:
 
 If you're going to work on a project with several steps or run several versions of the same calculation, it can be helpful to provide the AI agent with a set of rules to follow. 
 
-In `combine-agentic-DAS/generalInstructions.md`, we give the agent a list of things that will apply for every calculation that we want to run, and some information about how we expect it to interact with us.
+In `combine-agentic-DAS/general_instructions.md`, we give the agent a list of things that will apply for every calculation that we want to run, and some information about how we expect it to interact with us.
 
 You don't need to tell the agent to read this, most LLMs will see that the file exists and read it as part of exploring their workspace on startup.
 
 ## Running
 
-Get to `~/nobackup/cmsdas/combine-agentic/combine-agentic-DAS` and start opencode.
+Get to `~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS` and start opencode.
 
 ```bash
-cd ~/nobackup/cmsdas/combine-agentic/combine-agentic-DAS
+cd ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS
 
 opencode
 ```
