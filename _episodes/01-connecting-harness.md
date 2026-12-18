@@ -11,7 +11,7 @@ This assumes you have followed the instructions in [setup.md](../setup.md).
 If you are not already in `~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS`, get there.
 
 ```bash
-cd ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS
+[username@cmslpc ~] cd ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS
 ```
 
 ## Configure `toolbase`
@@ -19,11 +19,11 @@ cd ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS
 `toolbase` allows us to configure some things that are hard-coded in the tools. In other words, these are things that the agent does not get to choose itself.
 
 ```bash
-tb config set hetpapod base_directory $(pwd)
+[username@cmslpc combine-agentic-DAS] tb config set hetpapod base_directory $(pwd)
 
-tb config set heptapod combine_container /uscms/home/<username>/nobackup/cmsdas/combine_agentic/combine_standalone_latest.sif #replace <username> with your username
+[username@cmslpc combine-agentic-DAS] tb config set heptapod combine_container /cvmfs/unpacked.cern.ch/gitlab-registry.cern.ch/cms-cloud/combine-standalone:latest #this tells the tools where combine lives
 
-tb config set heptapod combine_directory /code/HiggsAnalysis/CombinedLimit # the path to the combine code inside the container.
+[username@cmslpc combine-agentic-DAS] tb config set heptapod combine_directory /code/HiggsAnalysis/CombinedLimit # the path to the combine code inside the container.
 ```
 
 If any of these things change, e.g. you move to work in a new directory, you can run `tb config set` again to change them.
@@ -31,7 +31,7 @@ If any of these things change, e.g. you move to work in a new directory, you can
 Check what you have set by running 
 
 ```bash
-tb config show heptapod
+[username@cmslpc combine-agentic-DAS] tb config show heptapod
 ```
 
 ## Connect to opencode
@@ -39,13 +39,13 @@ tb config show heptapod
 Tell `toolbase` which tools we want to make available to the agent:
 
 ```
-tb activate heptapod/combine
+[username@cmslpc combine-agentic-DAS] tb activate heptapod/combine
 ```
 
 Connect our harness
 
 ```bash
-tb connect opencode 
+[username@cmslpc combine-agentic-DAS] tb connect opencode 
 ```
 
 This will make a new `opencode.json` file (note that this is a different file than `~/.config/opencode/opencode.json` which we worked with in the setup instructions). The output of the above command will tell you where `toolbase` chose to put the new file. We're going to open it and make some edits. One of them (`protocol`) is to fix a technical bug, the other one (`--call-timeout`) allows our tool calls to run for up to half an hour before timing out. Open `opencode.json` in your preferred text editor and edit to make it look like the following, where `<username>` should be your username.

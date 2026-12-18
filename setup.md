@@ -7,7 +7,7 @@ title: Setup
 Open a terminal/console, connect to `cmslpc-el9` and prepare your working area.
 
 ```bash
-ssh -L <YOUR USERNAME>@cmslpc-el9.fnal.gov>
+ssh <YOUR USERNAME>@cmslpc-el9.fnal.gov
 ```
 
 ## Folder Structure
@@ -22,73 +22,61 @@ Everything we will do for this exercise should live in `~/nobackup`.
 ```
 
 ```bash
-cd ~/nobackup/cmsdas
+[username@cmslpc ~] cd nobackup/cmsdas
 
-mkdir combine_agentic
+[username@cmslpc cmsdas] mkdir combine_agentic
 
-cd combine_agentic
+[username@cmslpc cmsdas] cd combine_agentic
 ```
 
 ## Clone the github repo containing the inputs and config files
 
 ```bash
-git clone https://github.com/FNALLPC/combine-agentic-DAS.git
+[username@cmslpc combine_agentic] git clone https://github.com/FNALLPC/combine-agentic-DAS.git
 
 #Note: Don't cd into this just yet. We have to do some other things first.
 ```
 
-## Get Combine
+## Note about Combine
 
-The recommended way to use Combine is usually installed in a CMSSW environment. Because of technical issues between CMSSW and the agentic framework we'll use in this exercise, here we choose to pull a docker image with a pre-compiled Combine and run it with `apptainer`. 
-
-On the LPC, your home directory is not big enough for the container. By default, apptainer will put its cache in your home directory, and you will get a “disk quota exceeded” message. To avoid this, we can tell apptainer to put its cache in your nobackup directory, which has much more space.
-
-You should be in `~/nobackup/cmsdas/combine_agentic`.
-
-```bash
-export APPTAINER_CACHEDIR=$HOME/nobackup
-
-apptainer pull docker://gitlab-registry.cern.ch/cms-cloud/combine-standalone
-
-# This will create a file combine_standalone_latest.sif in the current working directory.
-```
+The recommended way to use Combine is usually installed in a CMSSW environment. Because of technical issues between CMSSW and the agentic framework we'll use in this exercise, here we choose to use a pre-compiled image on `/cvmfs`. It lives at `/cvmfs/unpacked.cern.ch/gitlab-registry.cern.ch/cms-cloud/combine-standalone:latest`, and we will see later how to make it available to the AI toolkit.
 
 ## Clone the AI toolkit and setup dependencies
 
 ```bash
-git clone https://github.com/Emma-223/heptapod.git
+[username@cmslpc combine_agentic] git clone https://github.com/Emma-223/heptapod.git
 
-cd heptapod
+[username@cmslpc combine_agentic] cd heptapod
 ```
 
-If you’re on LPC, the python version is 3.9, and we need 3.12. We can do the following to build a venv with python 3.12.
+If you're on LPC, the python version is 3.9, and we need 3.12. We can do the following to build a venv with python 3.12.
 
 ```bash
 #get python 3.12, necessary on LPC
-curl -LsSf https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL=$HOME/nobackup/uv/bin sh
-export UV_PYTHON_INSTALL_DIR=$HOME/nobackup/uv/python
-$HOME/nobackup/uv/bin/uv python install --no-bin 3.12
+[username@cmslpc heptapod] curl -LsSf https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL=$HOME/nobackup/uv/bin sh
+[username@cmslpc heptapod] export UV_PYTHON_INSTALL_DIR=$HOME/nobackup/uv/python
+[username@cmslpc heptapod] $HOME/nobackup/uv/bin/uv python install --no-bin 3.12
 
 #make and activate a venv called heptapod_combine which uses python 3.12
-$($HOME/nobackup/uv/bin/uv python find --system 3.12) -m venv $HOME/nobackup/venvs/heptapod_combine
-source $HOME/nobackup/venvs/heptapod_combine/bin/activate
+[username@cmslpc heptapod] $($HOME/nobackup/uv/bin/uv python find --system 3.12) -m venv $HOME/nobackup/venvs/heptapod_combine
+[username@cmslpc heptapod] source $HOME/nobackup/venvs/heptapod_combine/bin/activate
 ```
 
 Now we need `toolbase`, the main dependency of HEPTAPOD. We're going to use a similar trick as we did when pulling the combine container to force things to install in `nobackup`.
 
 ```bash
 #necessary on LPC
-[ -e ~/.toolbase ] || { mkdir -p ~/nobackup/toolbase && ln -s ~/nobackup/toolbase ~/.toolbase; }
-export PIP_CACHE_DIR=$HOME/nobackup/pip-cache
+[username@cmslpc heptapod] [ -e ~/.toolbase ] || { mkdir -p ~/nobackup/toolbase && ln -s ~/nobackup/toolbase ~/.toolbase; }
+[username@cmslpc heptapod] export PIP_CACHE_DIR=$HOME/nobackup/pip-cache
 
 #necessary for any system
-pip install toolbase
+[username@cmslpc heptapod] pip install toolbase
 ```
 
 Install HEPTAPOD. Here I just install the combine bundle. Note that you should still be in the heptapod directory at this point.
 
 ```bash
-tb install . --bundle combine
+[username@cmslpc heptapod] tb install . --bundle combine
 ```
 
 Note: this will print out some instructions on how to connect a harness. We don't have one yet. We install opencode in the next section, and we'll talk about connecting a harness in the actual content of the exercise.
@@ -100,7 +88,7 @@ I use opencode ([https://opencode.ai/docs/](https://opencode.ai/docs/)) for this
 You can install opencode with 
 
 ```bash
-curl -fsSL https://opencode.ai/v2/install | bash
+[username@cmslpc heptapod] curl -fsSL https://opencode.ai/v2/install | bash
 ```
 
 ### Adding models to opencode
@@ -110,7 +98,7 @@ Fermilab provides access to a selection of open weight models. You can read the 
 For this exercise, I have provided an `opencode.json` file which is configured to make the open weight `qwen4-35b` model available. You need to copy it to `~/.config/opencode/opencode.json` and add your API key. (Note: you have to go get the API key yourself from the above link. I can't just put one in the github repo because the repo is public and API keys are not.)
 
 ```bash
-cp ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/opencode_config.json ~/.config/opencode/opencode.json
+[username@cmslpc heptapod] cp ~/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/opencode_config.json ~/.config/opencode/opencode.json
 ```
 
 Open `~/.config/opencode/opencode.json` and replace `<API_KEY>` with your API key.
@@ -150,7 +138,7 @@ Where `heptapod` and `combine-agentic-DAS` are github repos.
 Everything above only needs to be done once. When logging back in, you can just do
 
 ```bash
-cd ~/nobackup/cmsdas/combine_agentic
+[username@cmslpc ~] cd ~/nobackup/cmsdas/combine_agentic
 
-source $HOME/nobackup/venvs/heptapod_combine/bin/activate
+[username@cmslpc combine_agentic] source $HOME/nobackup/venvs/heptapod_combine/bin/activate
 ```
