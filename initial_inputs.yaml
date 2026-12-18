@@ -1,20 +1,20 @@
 MLQ_500:
   mass: 500
-  datacard: /uscms_data/d3/epearson/CMSDAS2027/datacards/datacard_500.txt
+  datacard: /uscms/home/<username>/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/datacards/datacard_500.txt
   scale_factor: 0.001831
   theory_xsec: 5.010e-01
 MLQ_1000:
   mass: 1000
-  datacard: /uscms_data/d3/epearson/CMSDAS2027/datacards/datacard_1000.txt
+  datacard: /uscms/home/<username>/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/datacards/datacard_1000.txt
   scale_factor: 0.01751
   theory_xsec: 5.515e-03
 MLQ_1500:
   mass: 1500
-  datacard: /uscms_data/d3/epearson/CMSDAS2027/datacards/datacard_1500.txt
+  datacard: /uscms/home/<username>/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/datacards/datacard_1500.txt
   scale_factor: 0.2454
   theory_xsec: 1.964e-04
 MLQ_2000:
   mass: 2000
-  datacard: /uscms_data/d3/epearson/CMSDAS2027/datacards/datacard_2000.txt
+  datacard: /uscms/home/<username>/nobackup/cmsdas/combine_agentic/combine-agentic-DAS/datacards/datacard_2000.txt
   scale_factor: 3.633
   theory_xsec: 1.042e-05
