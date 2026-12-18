@@ -38,6 +38,12 @@ Next, you should see a tool call for `WriteCombineCommand`, followed by one `Run
 
 The agent should end by printing you a summary of the results it read.
 
+This is an example of a tool call to `WriteCombineCommand`:
+
+![Example WriteCombineCommand](../fig/tool-call-asym.png)
+
+It writes the Combine commands for all four datacards in a single call. They will all have the options `-M AsymptoticLimits` and `--run blind`. They will also all have `--setParameters` and `--freezeParameters`, but the tool will pull the value of `scale_factor` from `info.json` for each mass.
+
 Open up `info.json` and take a look. In addition to the information from `initial_inputs.yaml` that we started with, you should see information from the calculation we just ran. 
 
 This is the main purpose of the `info.json` file. All of the tools read from and/or write to this file, so it is a log of exactly what was done.
@@ -52,7 +58,11 @@ What you should see:
 
 The agent should call `AddToInfoJSONFile` to add a new key pointing to our maximum `r` , with the specified value for each mass. Same for the minimum `r`.
 
-Compare one of the commands from this step with the command from the first step. What is different?
+This time, the tool call to `WriteCombineCommand` should look like this:
+
+![Example WriteCombineCommand for limits with toys](../fig/tool-call-toys.png)
+
+This incorporates things we wrote in the prompt and things we specified in `general_instructions.md`. Since the values of `rMin` and `rMax` can vary by mass, the tool gets them from `info.json` in the same way as the scale factor.
 
 ## Example prompt - have the agent compare results
 
