@@ -126,7 +126,6 @@ nobackup/cmsdas/
 │   │   ├── initial_inputs.yaml
 │   │   ├── general_instructions.md
 │   │   └── README.md
-│   ├── combine_standalone_latest.sif
 │   └── heptapod/
 │
 └── ...
